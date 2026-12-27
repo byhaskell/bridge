@@ -13,6 +13,12 @@
   <a href="https://github.com/byhaskell/bridge/actions/workflows/security.yml"><img src="https://github.com/byhaskell/bridge/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
 </p>
 
+<p align="center">
+  <a href="https://byhaskell.github.io/bridge/"><b>Website</b></a> ·
+  <a href="#install">Install</a> ·
+  <a href="https://byhaskell.github.io/bridge/uk/">Українською</a>
+</p>
+
 ![The Bridge window: a closed bridge between a laptop and a phone over a teal header with the phone model, and below it a list of folders and files with buttons to copy, rename and delete](docs/screenshot.png)
 
 Finder can't open Android phones: it doesn't support MTP, the protocol they use to transfer files. Bridge does. Nothing is installed on the phone, and developer mode isn't needed.

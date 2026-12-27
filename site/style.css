@@ -1,0 +1,264 @@
+@font-face {
+  font-family: Unbounded;
+  src: url("fonts/unbounded-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url("fonts/unbounded-cyrillic.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+:root {
+  --river: #0e5a66;
+  --amber: #8a5200;
+  --granite: #46515c;
+  --lamp: #ffc44d;
+  --paper: #f3f6f6;
+  --ink: #12282d;
+  --muted: #4b6166;
+  --line: #ccd8d9;
+  --display: Unbounded, system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Noto Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16201f;
+    --ink: #e8efef;
+    --muted: #a5b6b8;
+    --line: #2f3f40;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(1080px, 100% - 40px);
+  margin: 0 auto;
+}
+
+.hero {
+  color: #fff;
+  background: var(--river);
+  transition: background-color 0.7s ease;
+}
+.hero[data-mode="tethering"],
+.hero[data-mode="photos"],
+.hero[data-mode="charging"] {
+  background: var(--amber);
+}
+.hero[data-mode="none"] {
+  background: var(--granite);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+}
+.top strong {
+  font: 500 18px var(--display);
+  margin-right: auto;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 54px);
+  line-height: 1.16;
+  margin: 40px 0 20px;
+  max-width: 17em;
+}
+.lead {
+  font-size: 19px;
+  max-width: 58ch;
+  margin: 0 0 28px;
+}
+.button {
+  display: inline-block;
+  background: #fff;
+  color: #12282d;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+}
+.button:hover {
+  background: var(--lamp);
+}
+.bridge {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+}
+.road {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stays {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 1.4;
+}
+.screen {
+  fill: rgb(255 255 255 / 0.3);
+}
+.lamps circle {
+  fill: rgb(255 255 255 / 0.4);
+  transition: fill 0.25s;
+}
+.lamps circle.lit {
+  fill: var(--lamp);
+}
+#phone {
+  transition: opacity 0.5s;
+}
+[data-mode="none"] #phone {
+  opacity: 0.28;
+}
+
+.demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 64px;
+  padding: 32px 0 64px;
+}
+.demo fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.demo legend {
+  padding: 0 0 12px;
+  font-weight: 600;
+}
+.demo label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.demo input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  flex: none;
+}
+.demo input:checked {
+  background: radial-gradient(circle, var(--lamp) 0 5px, transparent 6px);
+}
+.demo output {
+  display: block;
+  min-height: 11em;
+}
+.demo output strong {
+  display: block;
+  font: 500 22px/1.3 var(--display);
+  margin-bottom: 10px;
+}
+
+main section {
+  padding: 72px 0 0;
+}
+h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.25;
+  margin: 0 0 24px;
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+dl {
+  margin: 0;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px 48px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+dt {
+  font-weight: 650;
+}
+dd {
+  margin: 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+pre {
+  background: #0c1f23;
+  color: #e8efef;
+  border-radius: 10px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font: 15px/1.6 ui-monospace, "SF Mono", Menlo, monospace;
+}
+main p,
+main li {
+  max-width: 66ch;
+}
+main li {
+  margin-bottom: 8px;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 80px;
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .demo,
+  dl > div {
+    grid-template-columns: 1fr;
+  }
+  .top {
+    gap: 16px;
+  }
+  .demo output {
+    min-height: 8em;
+  }
+  main section {
+    padding-top: 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

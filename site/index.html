@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bridge: files on an Android phone from a Mac</title>
+    <meta name="description" content="A Mac app that shows the files on an Android phone connected by USB, and says what to tap when they aren’t visible. Free and open source." />
+    <meta property="og:title" content="Bridge: files on an Android phone from a Mac" />
+    <meta property="og:description" content="A Mac app that shows the files on an Android phone connected by USB, and says what to tap when they aren’t visible. Free and open source." />
+    <meta property="og:image" content="https://byhaskell.github.io/bridge/screenshot.png" />
+    <meta name="theme-color" content="#0e5a66" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="alternate" hreflang="en" href="https://byhaskell.github.io/bridge/" />
+    <link rel="alternate" hreflang="uk" href="https://byhaskell.github.io/bridge/uk/" />
+    <script src="bridge.js" defer></script>
+  </head>
+  <body>
+    <div class="hero" data-mode="files">
+      <div class="wrap">
+        <header class="top">
+          <strong>Bridge</strong>
+          <a href="uk/" hreflang="uk" lang="uk">Українською</a>
+          <a href="https://github.com/byhaskell/bridge">GitHub</a>
+        </header>
+        <h1>Finder can’t open Android phones. Bridge can.</h1>
+        <p class="lead">Connect the phone with a cable and manage its files on your Mac. If they aren’t visible, Bridge says why and what to tap on the phone.</p>
+        <a class="button" href="#install">Install Bridge</a>
+        <svg class="bridge" viewBox="0 0 1000 236" role="img" aria-label="A cable-stayed drawbridge between a laptop and a phone">
+          <path class="screen" d="M38 104h84v62H38z"/>
+          <path class="road" d="M38 166V110q0-6 6-6h72q6 0 6 6v56M20 178h120"/>
+          <g id="phone"><rect class="screen" x="912" y="88" width="52" height="96" rx="9"/><rect class="road" x="912" y="88" width="52" height="96" rx="9"/><path class="road" d="M932 172h12"/></g>
+          <path class="stays" d="M350 79L318 178M350 79L377 178M350 68L287 178M350 68L404 178M350 57L255 178M350 57L431 178M350 46L223 178M350 46L458 178M350 35L192 178M350 35L485 178M350 24L160 178M350 24L512 178M690 79L722 178M690 79L663 178M690 68L753 178M690 68L636 178M690 57L785 178M690 57L609 178M690 46L817 178M690 46L582 178M690 35L848 178M690 35L555 178M690 24L880 178M690 24L528 178"/>
+          <path class="road" id="deck" d="M150 178L350 178L520 178M350 222V24M890 178L690 178L520 178M690 222V24"/>
+          <g class="lamps"><circle cx="171" cy="164" r="5"/><circle cx="212" cy="164" r="5"/><circle cx="253" cy="164" r="5"/><circle cx="294" cy="164" r="5"/><circle cx="335" cy="164" r="5"/><circle cx="376" cy="164" r="5"/><circle cx="417" cy="164" r="5"/><circle cx="458" cy="164" r="5"/><circle cx="499" cy="164" r="5"/><circle cx="541" cy="164" r="5"/><circle cx="582" cy="164" r="5"/><circle cx="623" cy="164" r="5"/><circle cx="664" cy="164" r="5"/><circle cx="705" cy="164" r="5"/><circle cx="746" cy="164" r="5"/><circle cx="787" cy="164" r="5"/><circle cx="828" cy="164" r="5"/><circle cx="869" cy="164" r="5"/></g>
+        </svg>
+        <div class="demo">
+          <fieldset>
+            <legend>Switch the phone’s USB mode and see what Bridge shows</legend>
+              <label><input type="radio" name="mode" value="files" data-title="Connected" data-hint="Every folder on the phone is open. Copy both ways, rename, delete." checked />File transfer / Android Auto</label>
+              <label><input type="radio" name="mode" value="tethering" data-title="Connected as a USB modem, files unavailable" data-hint="Pull down the notifications on the phone, tap the USB one and choose File transfer." />USB tethering</label>
+              <label><input type="radio" name="mode" value="photos" data-title="Connected in photo transfer mode" data-hint="Only photos and videos may be visible. Choose File transfer to see everything." />Transferring images</label>
+              <label><input type="radio" name="mode" value="charging" data-title="The phone only charges, files unavailable" data-hint="Tap the USB notification on the phone and choose File transfer." />Charging phone only</label>
+              <label><input type="radio" name="mode" value="none" data-title="Phone isn’t connected" data-hint="Connect it straight to the Mac and unlock the screen. If nothing changes, try another cable: some only charge." />Unplugged</label>
+          </fieldset>
+          <output><strong>Connected</strong><span>Every folder on the phone is open. Copy both ways, rename, delete.</span></output>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <section>
+        <img class="shot" src="screenshot.png" width="1800" height="1280" alt="The Bridge window: a closed bridge between a laptop and a phone, and below it folders and files with buttons to copy, rename and delete" />
+      </section>
+
+      <section>
+        <h2>What you can do with it</h2>
+        <dl>
+          <div><dt>Copy both ways</dt><dd>Files and whole folders, with buttons or by dragging to and from Finder. Lamps on the bridge and a progress bar show how far the copy has got.</dd></div>
+          <div><dt>Tidy up the phone</dt><dd>Create folders, rename, delete. Deleting asks first, because phones have no trash for files deleted over USB.</dd></div>
+          <div><dt>Replace safely</dt><dd>Bridge asks before replacing a file and deletes the old one only after the new one is fully written.</dd></div>
+          <div><dt>Cancel cleanly</dt><dd>A cancelled copy leaves no half-written files on either side.</dd></div>
+          <div><dt>Leave the phone as it is</dt><dd>Nothing is installed on it, and developer mode stays off. Bridge itself never uses the network.</dd></div>
+        </dl>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <p>You need a Mac with Apple Silicon, macOS 14 or later and Apple’s Command Line Tools (<code>xcode-select --install</code>). There is no ready download yet, so the app is built on your Mac:</p>
+        <pre><code>git clone https://github.com/byhaskell/bridge.git
+cd bridge
+scripts/build-app.sh
+open build</code></pre>
+        <p>Then drag Bridge into Applications. The interface is in Ukrainian.</p>
+      </section>
+
+      <section>
+        <h2>First connection</h2>
+        <ol>
+          <li>Open Bridge, connect the phone straight to the Mac and unlock it.</li>
+          <li>If the phone asks about access to its data, tap Allow.</li>
+          <li>If the bridge is still raised, follow the steps in the window.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Which phones work</h2>
+        <p>Tested on a Samsung Galaxy A07s: about 38 MB/s to the phone and 34 MB/s from it. Other Android phones that support MTP file transfer should work but haven’t been tested. iPhones aren’t supported.</p>
+      </section>
+
+      <footer>
+        <a href="https://github.com/byhaskell/bridge">Source code</a>
+        <a href="https://github.com/byhaskell/bridge/issues/new">Report a problem</a>
+        <a href="https://github.com/byhaskell/bridge/blob/main/LICENSE">MIT</a>
+      </footer>
+    </main>
+  </body>
+</html>
