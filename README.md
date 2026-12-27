@@ -1,0 +1,73 @@
+<p align="center">
+  <img src="docs/icon.png" width="96" height="96" alt="" />
+</p>
+
+<h1 align="center">Bridge</h1>
+
+<p align="center">
+  Manage the files on an Android phone from a Mac, over a USB cable.
+</p>
+
+<p align="center">
+  <a href="https://github.com/byhaskell/bridge/actions/workflows/ci.yml"><img src="https://github.com/byhaskell/bridge/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/byhaskell/bridge/actions/workflows/security.yml"><img src="https://github.com/byhaskell/bridge/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
+</p>
+
+![The Bridge window: a green "connected" indicator with the phone model, and a list of folders and files with buttons to copy, rename and delete](docs/screenshot.png)
+
+Finder can't open Android phones: it doesn't support MTP, the protocol they use to transfer files. Bridge does. Nothing is installed on the phone, and developer mode isn't needed.
+
+> The interface is in Ukrainian.
+
+## Why use it
+
+- **It tells you why files aren't visible.** The indicator at the top recognises USB tethering, charging only, access not granted, photo transfer mode and a phone used by another app, and lists the steps to fix each.
+- **Copying both ways**, files and whole folders, with buttons or by dragging to and from Finder.
+- **New folder, rename, delete.** Deleting asks first: phones have no trash for files deleted over USB.
+- **Careful with your files.** Bridge asks before replacing, deletes the old file only after the new one is fully written, and leaves no partial files after a cancelled copy.
+- **No network, no dependencies.** The app talks only to the phone, through Apple's own USB framework.
+
+![The Bridge window with a yellow indicator: the phone is connected as a USB modem, followed by four steps to switch it to file transfer](docs/hint.png)
+
+## Phones
+
+Tested on a Samsung Galaxy A07s (SM-A077F), about 38 MB/s to the phone and 34 MB/s from it. Other Android phones that support MTP should work but haven't been tested. iPhones aren't supported.
+
+## Install
+
+There are no ready builds yet. You need a Mac with Apple Silicon, macOS 14 or later and the Command Line Tools (`xcode-select --install`); full Xcode isn't needed.
+
+```sh
+git clone https://github.com/byhaskell/bridge.git
+cd bridge
+scripts/build-app.sh
+open build
+```
+
+Drag `Bridge.app` into Applications.
+
+## First connection
+
+1. Open Bridge, connect the phone straight to the Mac and unlock it.
+2. If the phone asks about access to its data, tap "Allow".
+3. If the indicator isn't green, follow the steps in the window. Usually you tap the USB notification on the phone and choose "File transfer" ("File transfer / Android Auto" on Samsung).
+
+## Development
+
+| Command | What it does |
+|---|---|
+| `scripts/test.sh` | runs the tests against a simulated phone |
+| `scripts/build-app.sh` | builds `build/Bridge.app` |
+| `scripts/build-dmg.sh` | builds the app and `build/Bridge-mac-arm64.dmg` |
+| `swift run --build-system native PhoneCheck` | shows the mode and storage of the connected phone |
+| `swift run --build-system native PhoneCheck --write` | checks every operation on the phone inside a `USB-Mobile-Test` folder, then removes it |
+
+Quit Bridge before running `PhoneCheck`: a phone accepts one connection at a time.
+
+- `Sources/USBMobileCore`: MTP, USB, connection state, copying.
+- `Sources/USBMobile`: the AppKit window.
+- [Design](docs/superpowers/specs/2026-12-27-usb-mobile-design.md) (in Ukrainian)
+
+## License
+
+[MIT](LICENSE)
