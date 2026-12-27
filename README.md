@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png" width="96" height="96" alt="" />
+  <img src="site/icon.png" width="96" height="96" alt="" />
 </p>
 
 <h1 align="center">Bridge</h1>
@@ -19,7 +19,7 @@
   <a href="https://byhaskell.github.io/bridge/uk/">Українською</a>
 </p>
 
-![The Bridge window: a closed bridge between a laptop and a phone over a teal header with the phone model, and below it a list of folders and files with buttons to copy, rename and delete](docs/screenshot.png)
+![The Bridge window: a closed bridge between a laptop and a phone over a teal header with the phone model, and below it a list of folders and files with buttons to copy, rename and delete](site/screenshot.png)
 
 Finder can't open Android phones: it doesn't support MTP, the protocol they use to transfer files. Bridge does. Nothing is installed on the phone, and developer mode isn't needed.
 
@@ -33,7 +33,7 @@ Finder can't open Android phones: it doesn't support MTP, the protocol they use 
 - **Careful with your files.** Bridge asks before replacing, deletes the old file only after the new one is fully written, and leaves no partial files after a cancelled copy.
 - **No network, no dependencies.** The app talks only to the phone, through Apple's own USB framework.
 
-![The Bridge window with a raised drawbridge over an amber header: the phone is connected as a USB modem, followed by four steps to switch it to file transfer](docs/hint.png)
+![The Bridge window with a raised drawbridge over an amber header: the phone is connected as a USB modem, followed by four steps to switch it to file transfer](site/hint.png)
 
 ## Phones
 
@@ -75,7 +75,6 @@ Quit Bridge before running `PhoneCheck`: a phone accepts one connection at a tim
 
 - `Sources/USBMobileCore`: MTP, USB, connection state, copying.
 - `Sources/USBMobile`: the AppKit window.
-- [Design](docs/superpowers/specs/2026-12-27-usb-mobile-design.md) (in Ukrainian)
 
 ## License
 
