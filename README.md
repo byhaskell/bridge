@@ -13,7 +13,7 @@
   <a href="https://github.com/byhaskell/bridge/actions/workflows/security.yml"><img src="https://github.com/byhaskell/bridge/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
 </p>
 
-![The Bridge window: a green "connected" indicator with the phone model, and a list of folders and files with buttons to copy, rename and delete](docs/screenshot.png)
+![The Bridge window: a closed bridge between a laptop and a phone over a teal header with the phone model, and below it a list of folders and files with buttons to copy, rename and delete](docs/screenshot.png)
 
 Finder can't open Android phones: it doesn't support MTP, the protocol they use to transfer files. Bridge does. Nothing is installed on the phone, and developer mode isn't needed.
 
@@ -27,7 +27,7 @@ Finder can't open Android phones: it doesn't support MTP, the protocol they use 
 - **Careful with your files.** Bridge asks before replacing, deletes the old file only after the new one is fully written, and leaves no partial files after a cancelled copy.
 - **No network, no dependencies.** The app talks only to the phone, through Apple's own USB framework.
 
-![The Bridge window with a yellow indicator: the phone is connected as a USB modem, followed by four steps to switch it to file transfer](docs/hint.png)
+![The Bridge window with a raised drawbridge over an amber header: the phone is connected as a USB modem, followed by four steps to switch it to file transfer](docs/hint.png)
 
 ## Phones
 

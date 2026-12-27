@@ -14,7 +14,7 @@ extension PhoneState {
         switch self {
         case .disconnected:
             return Hint(
-                title: "Телефон не під'єднано", color: .systemGray,
+                title: "Телефон не під'єднано", color: Theme.granite,
                 steps: [
                     "Під'єднайте телефон кабелем прямо до Mac, без адаптера.",
                     "Розблокуйте екран телефона.",
@@ -23,15 +23,15 @@ extension PhoneState {
                 ])
         case .tethering:
             return Hint(
-                title: "Під'єднано як USB-модем, файли недоступні", color: .systemYellow, steps: Self.switchModeSteps)
+                title: "Під'єднано як USB-модем, файли недоступні", color: Theme.amber, steps: Self.switchModeSteps)
         case .chargingOnly:
             return Hint(
-                title: "Телефон лише заряджається, файли недоступні", color: .systemYellow, steps: Self.switchModeSteps)
+                title: "Телефон лише заряджається, файли недоступні", color: Theme.amber, steps: Self.switchModeSteps)
         case .connecting:
-            return Hint(title: "З'єднуюся з телефоном…", color: .systemGray)
+            return Hint(title: "З'єднуюся з телефоном…", color: Theme.granite)
         case .noAccess:
             return Hint(
-                title: "Телефон під'єднано, але доступ до файлів не відкрито", color: .systemYellow,
+                title: "Телефон під'єднано, але доступ до файлів не відкрито", color: Theme.amber,
                 steps: [
                     "Розблокуйте екран телефона.",
                     "Якщо з'явився запит на доступ до даних, натисніть «Дозволити».",
@@ -39,10 +39,10 @@ extension PhoneState {
                         + "і виберіть «Передавання файлів» або «Передавання файлів/Android Auto».",
                 ])
         case .photosOnly:
-            return Hint(title: "Під'єднано в режимі передавання зображень", color: .systemYellow)
+            return Hint(title: "Під'єднано в режимі передавання зображень", color: Theme.amber)
         case .busy:
             return Hint(
-                title: "Телефон зайнятий іншою програмою", color: .systemYellow,
+                title: "Телефон зайнятий іншою програмою", color: Theme.amber,
                 steps: [
                     "Закрийте «Фото», «Знімання зображень» та інші програми для роботи з телефоном.",
                     "Від'єднайте кабель і під'єднайте знову.",
@@ -50,10 +50,10 @@ extension PhoneState {
                 ], canRetry: true)
         case .failed(let reason):
             return Hint(
-                title: "Не вдалося зв'язатися з телефоном", color: .systemRed, reason: reason,
+                title: "Не вдалося зв'язатися з телефоном", color: Theme.brick, reason: reason,
                 steps: ["Від'єднайте кабель, розблокуйте телефон і під'єднайте знову."], canRetry: true)
         case .ready:
-            return Hint(title: "Під'єднано", color: .systemGreen)
+            return Hint(title: "Під'єднано", color: Theme.river)
         }
     }
 

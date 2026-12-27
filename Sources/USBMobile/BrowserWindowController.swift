@@ -27,17 +27,14 @@ final class BrowserWindowController: NSWindowController {
         return queue
     }()
 
-    private let statusDot = NSImageView()
-    private let statusLabel = NSTextField(labelWithString: "")
-    private let storageLabel = NSTextField(labelWithString: "")
+    private let header = HeaderView()
     private let backButton = NSButton()
     private let pathLabel = NSTextField(labelWithString: "")
     private let refreshButton = NSButton()
     private let banner = NSTextField(wrappingLabelWithString: "")
     private let table = NSTableView()
     private let scroll = NSScrollView()
-    private let hintTitle = NSTextField(wrappingLabelWithString: "")
-    private let hintSteps = NSTextField(wrappingLabelWithString: "")
+    private let steps = StepsView()
     private let retryButton = NSButton()
     private let hintView = NSStackView()
     private let navigationBar = NSStackView()
@@ -49,7 +46,7 @@ final class BrowserWindowController: NSWindowController {
     private let deleteButton = NSButton()
     private let progressBar = NSStackView()
     private let progressLabel = NSTextField(labelWithString: "")
-    private let progressIndicator = NSProgressIndicator()
+    private let progressIndicator = ProgressBarView()
     private let cancelButton = NSButton()
 
     private static let dateFormatter: DateFormatter = {
@@ -64,10 +61,12 @@ final class BrowserWindowController: NSWindowController {
     init(phone: PhoneController) {
         self.phone = phone
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 860, height: 560),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            contentRect: NSRect(x: 0, y: 0, width: 900, height: 640),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
         window.title = "Bridge"
-        window.minSize = NSSize(width: 680, height: 420)
+        window.titleVisibility = .hidden
+        window.titlebarAppearsTransparent = true
+        window.minSize = NSSize(width: 720, height: 520)
         window.isReleasedWhenClosed = false
         super.init(window: window)
         buildLayout()
@@ -82,14 +81,13 @@ final class BrowserWindowController: NSWindowController {
     // MARK: Вигляд
 
     private func buildLayout() {
-        statusDot.image = NSImage(systemSymbolName: "circle.fill", accessibilityDescription: nil)
-        statusLabel.font = .boldSystemFont(ofSize: 14)
-        statusLabel.lineBreakMode = .byTruncatingTail
-        storageLabel.textColor = .secondaryLabelColor
-        let statusBar = NSStackView(views: [statusDot, statusLabel, NSView(), storageLabel])
-
         setUp(backButton, "Назад", "chevron.left", #selector(goBack))
         setUp(refreshButton, "Оновити", "arrow.clockwise", #selector(refresh))
+        for button in [backButton, refreshButton] {
+            button.isBordered = false
+            button.contentTintColor = Theme.accent
+        }
+        pathLabel.font = .systemFont(ofSize: 14, weight: .medium)
         pathLabel.lineBreakMode = .byTruncatingHead
         pathLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         [backButton, pathLabel, NSView(), refreshButton].forEach(navigationBar.addArrangedSubview)
@@ -97,7 +95,6 @@ final class BrowserWindowController: NSWindowController {
         banner.stringValue = "Телефон передає лише зображення, тому інших файлів може не бути видно. "
             + "Щоб бачити все, натисніть на телефоні сповіщення про USB "
             + "і виберіть «Передавання файлів» або «Передавання файлів/Android Auto»."
-        banner.textColor = .systemOrange
 
         buildTable()
         buildHint()
@@ -107,25 +104,44 @@ final class BrowserWindowController: NSWindowController {
         setUp(folderButton, "Нова папка", "folder.badge.plus", #selector(createFolder))
         setUp(renameButton, "Перейменувати", "pencil", #selector(renameSelected))
         setUp(deleteButton, "Видалити", "trash", #selector(deleteSelected))
+        for button in [downloadButton, uploadButton] {
+            button.bezelColor = Theme.river
+            button.controlSize = .large
+        }
+        for button in [folderButton, renameButton, deleteButton] {
+            button.isBordered = false
+            button.controlSize = .large
+        }
+        actionBar.spacing = 14
         [downloadButton, uploadButton, folderButton, renameButton, NSView(), deleteButton]
             .forEach(actionBar.addArrangedSubview)
 
-        progressIndicator.isIndeterminate = false
-        progressIndicator.maxValue = 1
         progressLabel.lineBreakMode = .byTruncatingMiddle
+        progressLabel.setContentHuggingPriority(.init(1), for: .horizontal)
         progressLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         setUp(cancelButton, "Скасувати", nil, #selector(cancelTransfer))
         [progressLabel, progressIndicator, cancelButton].forEach(progressBar.addArrangedSubview)
-        progressIndicator.widthAnchor.constraint(equalToConstant: 200).isActive = true
 
-        let root = NSStackView(views: [statusBar, navigationBar, banner, scroll, hintView, actionBar, progressBar])
+        let root = NSStackView(views: [navigationBar, banner, scroll, hintView, actionBar, progressBar])
         root.orientation = .vertical
         root.alignment = .leading
         root.spacing = 10
-        root.edgeInsets = NSEdgeInsets(top: 14, left: 16, bottom: 14, right: 16)
-        window?.contentView = root
+        root.edgeInsets = NSEdgeInsets(top: 14, left: 24, bottom: 18, right: 24)
+        let content = NSView()
+        for view in [header, root] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            content.addSubview(view)
+            view.leadingAnchor.constraint(equalTo: content.leadingAnchor).isActive = true
+            view.trailingAnchor.constraint(equalTo: content.trailingAnchor).isActive = true
+        }
+        NSLayoutConstraint.activate([
+            header.topAnchor.constraint(equalTo: content.topAnchor),
+            root.topAnchor.constraint(equalTo: header.bottomAnchor),
+            root.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+        ])
+        window?.contentView = content
         for view in root.arrangedSubviews {
-            view.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -32).isActive = true
+            view.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -48).isActive = true
         }
     }
 
@@ -138,8 +154,9 @@ final class BrowserWindowController: NSWindowController {
         }
         table.columnAutoresizingStyle = .firstColumnOnlyAutoresizingStyle
         table.allowsMultipleSelection = true
-        table.usesAlternatingRowBackgroundColors = true
-        table.rowHeight = 24
+        table.style = .fullWidth
+        table.backgroundColor = .clear
+        table.rowHeight = 34
         table.dataSource = self
         table.delegate = self
         table.target = self
@@ -148,20 +165,19 @@ final class BrowserWindowController: NSWindowController {
         table.setDraggingSourceOperationMask(.copy, forLocal: false)
         scroll.documentView = table
         scroll.hasVerticalScroller = true
-        scroll.borderType = .bezelBorder
+        scroll.borderType = .noBorder
+        scroll.drawsBackground = false
         scroll.setContentHuggingPriority(.init(1), for: .vertical)
     }
 
     private func buildHint() {
-        hintTitle.font = .boldSystemFont(ofSize: 20)
-        hintSteps.font = .systemFont(ofSize: 15)
         setUp(retryButton, "Спробувати ще раз", "arrow.clockwise", #selector(retry))
         hintView.orientation = .vertical
         hintView.alignment = .leading
-        hintView.spacing = 16
-        hintView.edgeInsets = NSEdgeInsets(top: 40, left: 40, bottom: 40, right: 40)
+        hintView.spacing = 28
+        hintView.edgeInsets = NSEdgeInsets(top: 20, left: 0, bottom: 20, right: 0)
         hintView.setHuggingPriority(.init(1), for: .vertical)
-        [hintTitle, hintSteps, retryButton, NSView()].forEach(hintView.addArrangedSubview)
+        [steps, retryButton, NSView()].forEach(hintView.addArrangedSubview)
     }
 
     private func setUp(_ button: NSButton, _ title: String, _ symbol: String?, _ action: Selector) {
@@ -180,11 +196,9 @@ final class BrowserWindowController: NSWindowController {
     private func phoneChanged() {
         let state = phone.state
         let hint = state.hint
-        statusDot.contentTintColor = hint.color
-        statusLabel.stringValue = phone.deviceName.isEmpty ? hint.title : "\(hint.title): \(phone.deviceName)"
-        hintTitle.stringValue = hint.title
-        let steps = hint.steps.enumerated().map { "\($0 + 1). \($1)" }
-        hintSteps.stringValue = ([hint.reason] + steps).filter { !$0.isEmpty }.joined(separator: "\n\n")
+        header.bridge.hasPhone = state != .disconnected
+        header.bridge.isOpenForFiles = state.showsFiles
+        steps.show(reason: hint.reason, steps: hint.steps, color: hint.color)
         retryButton.isHidden = !hint.canRetry
 
         if !state.showsFiles {
@@ -218,7 +232,9 @@ final class BrowserWindowController: NSWindowController {
         let names = path.map(\.name).joined(separator: " › ")
         pathLabel.stringValue = isLoading ? "\(names)  (читаю…)" : names
         let storage = phone.storages.first { $0.id == path.last?.storage } ?? phone.storages.first
-        storageLabel.stringValue = storage.map { "вільно \(Self.size($0.free)) з \(Self.size($0.capacity))" } ?? ""
+        let space = storage.map { "вільно \(Self.size($0.free)) з \(Self.size($0.capacity))" }
+        let detail = [phone.deviceName, space ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")
+        header.show(title: phone.state.hint.title, detail: detail, color: phone.state.hint.color)
     }
 
     private static func size(_ bytes: UInt64) -> String {
@@ -361,7 +377,7 @@ final class BrowserWindowController: NSWindowController {
         panel.canCreateDirectories = true
         panel.prompt = "Скопіювати сюди"
         guard panel.runModal() == .OK, let folder = panel.url, isStillSelected(objects) else { return }
-        start { try $0.download(objects, to: folder) }
+        start(toPhone: false) { try $0.download(objects, to: folder) }
     }
 
     @objc func upload() {
@@ -376,11 +392,11 @@ final class BrowserWindowController: NSWindowController {
 
     private func send(_ urls: [URL]) {
         guard let location = path.last else { return }
-        start { try $0.upload(urls, storage: location.storage, parent: location.folder) }
+        start(toPhone: true) { try $0.upload(urls, storage: location.storage, parent: location.folder) }
     }
 
-    private func start(_ work: @escaping (FileTransfer) throws -> [TransferFailure]) {
-        let job = beginJob()
+    private func start(toPhone: Bool, _ work: @escaping (FileTransfer) throws -> [TransferFailure]) {
+        let job = beginJob(toPhone: toPhone)
         phone.perform({ try work(job.transfer($0)) }) { result in
             self.endJob()
             switch result {
@@ -393,13 +409,14 @@ final class BrowserWindowController: NSWindowController {
         }
     }
 
-    private func beginJob() -> TransferJob {
+    private func beginJob(toPhone: Bool) -> TransferJob {
+        header.bridge.transfer = .init(share: 0, toPhone: toPhone)
         let job = TransferJob { [weak self] in self?.show($0) }
         self.job = job
         activity = ProcessInfo.processInfo.beginActivity(
             options: [.userInitiated, .idleSystemSleepDisabled], reason: "Копіювання файлів")
         progressLabel.stringValue = "Готуюся до копіювання…"
-        progressIndicator.doubleValue = 0
+        progressIndicator.share = 0
         cancelButton.isEnabled = true
         updateControls()
         return job
@@ -407,6 +424,7 @@ final class BrowserWindowController: NSWindowController {
 
     private func endJob() {
         job = nil
+        header.bridge.transfer = nil
         if let activity { ProcessInfo.processInfo.endActivity(activity) }
         activity = nil
         updateControls()
@@ -414,7 +432,8 @@ final class BrowserWindowController: NSWindowController {
 
     private func show(_ progress: TransferProgress) {
         let share = progress.totalBytes == 0 ? 0 : Double(progress.doneBytes) / Double(progress.totalBytes)
-        progressIndicator.doubleValue = share
+        progressIndicator.share = share
+        header.bridge.transfer?.share = share
         progressLabel.stringValue =
             "\(progress.fileIndex) з \(progress.fileCount): \(progress.name) · \(Int(share * 100)) %"
     }
@@ -431,6 +450,8 @@ final class BrowserWindowController: NSWindowController {
 extension BrowserWindowController: NSTableViewDataSource, NSTableViewDelegate {
     func numberOfRows(in tableView: NSTableView) -> Int { rows.count }
 
+    func tableView(_ tableView: NSTableView, rowViewForRow row: Int) -> NSTableRowView? { FileRowView() }
+
     func tableViewSelectionDidChange(_ notification: Notification) { updateControls() }
 
     func tableView(_ tableView: NSTableView, viewFor column: NSTableColumn?, row: Int) -> NSView? {
@@ -442,22 +463,22 @@ extension BrowserWindowController: NSTableViewDataSource, NSTableViewDelegate {
         case "name":
             cell.textField?.stringValue = name
             cell.imageView?.image = icon
+            cell.imageView?.contentTintColor = size == "—" ? Theme.accent : .secondaryLabelColor
         case "size": cell.textField?.stringValue = size
         default: cell.textField?.stringValue = date
         }
         return cell
     }
 
-    private func content(_ row: Row) -> (String, String, String, NSImage) {
+    private func content(_ row: Row) -> (String, String, String, NSImage?) {
         switch row {
         case .storage(let storage):
-            return (storage.name, Self.size(storage.capacity), "", NSWorkspace.shared.icon(for: .volume))
+            return (storage.name, Self.size(storage.capacity), "", Theme.symbol("internaldrive", size: 17))
         case .object(let object):
-            let type = object.isFolder
-                ? UTType.folder : UTType(filenameExtension: (object.name as NSString).pathExtension) ?? .data
+            let symbol = object.isFolder ? "folder.fill" : Theme.fileSymbol(object.name)
             return (
                 object.name, object.isFolder ? "—" : Self.size(object.size),
-                object.modified.map(Self.dateFormatter.string) ?? "—", NSWorkspace.shared.icon(for: type)
+                object.modified.map(Self.dateFormatter.string) ?? "—", Theme.symbol(symbol, size: 17)
             )
         }
     }
@@ -471,10 +492,13 @@ extension BrowserWindowController: NSTableViewDataSource, NSTableViewDelegate {
         let stack = NSStackView(views: [text])
         if identifier.rawValue == "name" {
             let image = NSImageView()
-            image.widthAnchor.constraint(equalToConstant: 18).isActive = true
-            image.heightAnchor.constraint(equalToConstant: 18).isActive = true
+            image.widthAnchor.constraint(equalToConstant: 26).isActive = true
+            image.heightAnchor.constraint(equalToConstant: 24).isActive = true
             stack.insertArrangedSubview(image, at: 0)
             cell.imageView = image
+        } else {
+            text.textColor = .secondaryLabelColor
+            text.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
         }
         cell.textField = text
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -530,7 +554,7 @@ extension BrowserWindowController: NSFilePromiseProviderDelegate {
         _ provider: NSFilePromiseProvider, writePromiseTo url: URL, completionHandler: @escaping (Error?) -> Void
     ) {
         guard let object = provider.userInfo as? MTPObject else { return completionHandler(MTPError.unsupported) }
-        let job = DispatchQueue.main.sync { self.job ?? self.beginJob() }
+        let job = DispatchQueue.main.sync { self.job ?? self.beginJob(toPhone: false) }
         var failures: [TransferFailure] = []
         var failure: Error?
         do {
