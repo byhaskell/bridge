@@ -218,14 +218,6 @@ dd {
   color: var(--muted);
   max-width: 62ch;
 }
-pre {
-  background: #0c1f23;
-  color: #e8efef;
-  border-radius: 10px;
-  padding: 18px 20px;
-  overflow-x: auto;
-  font: 15px/1.6 ui-monospace, "SF Mono", Menlo, monospace;
-}
 main p,
 main li {
   max-width: 66ch;

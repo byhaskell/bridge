@@ -41,16 +41,17 @@ Tested on a Samsung Galaxy A07s (SM-A077F), about 38 MB/s to the phone and 34 MB
 
 ## Install
 
-There are no ready builds yet. You need a Mac with Apple Silicon, macOS 14 or later and the Command Line Tools (`xcode-select --install`); full Xcode isn't needed.
+You need a Mac with Apple Silicon and macOS 14 or later.
+
+1. Download [Bridge-mac-arm64.dmg](https://github.com/byhaskell/bridge/releases/latest/download/Bridge-mac-arm64.dmg), open it and drag Bridge into Applications.
+2. Open Bridge. macOS blocks it the first time, because the app isn't notarized by Apple: click "Done".
+3. Go to System Settings → Privacy & Security, scroll down and click "Open Anyway".
+
+To check that the file was built by this repository's release workflow:
 
 ```sh
-git clone https://github.com/byhaskell/bridge.git
-cd bridge
-scripts/build-app.sh
-open build
+gh attestation verify Bridge-mac-arm64.dmg --repo byhaskell/bridge
 ```
-
-Drag `Bridge.app` into Applications.
 
 ## First connection
 
@@ -59,6 +60,8 @@ Drag `Bridge.app` into Applications.
 3. If the indicator isn't green, follow the steps in the window. Usually you tap the USB notification on the phone and choose "File transfer" ("File transfer / Android Auto" on Samsung).
 
 ## Development
+
+You need the Command Line Tools (`xcode-select --install`); full Xcode isn't needed.
 
 | Command | What it does |
 |---|---|
