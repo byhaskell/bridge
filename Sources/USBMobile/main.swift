@@ -31,25 +31,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func makeMenu() -> NSMenu {
         let menu = NSMenu()
         add(to: menu, "Bridge", [
-            NSMenuItem(title: "Завершити Bridge", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+            NSMenuItem(title: String(localized: "Quit Bridge"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
         ])
-        let delete = item("Видалити", #selector(BrowserWindowController.deleteSelected), "\u{8}")
-        let up = item("Назад", #selector(BrowserWindowController.goBack), "\u{F700}")
-        add(to: menu, "Файл", [
-            item("На Mac…", #selector(BrowserWindowController.download), "s"),
-            item("На телефон…", #selector(BrowserWindowController.upload), "o"),
-            item("Нова папка", #selector(BrowserWindowController.createFolder), "n"),
-            item("Перейменувати", #selector(BrowserWindowController.renameSelected), "e"),
+        let delete = item(String(localized: "Delete"), #selector(BrowserWindowController.deleteSelected), "\u{8}")
+        let up = item(String(localized: "Back"), #selector(BrowserWindowController.goBack), "\u{F700}")
+        add(to: menu, String(localized: "File"), [
+            item(String(localized: "Copy to Mac…"), #selector(BrowserWindowController.download), "s"),
+            item(String(localized: "Copy to phone…"), #selector(BrowserWindowController.upload), "o"),
+            item(String(localized: "New folder"), #selector(BrowserWindowController.createFolder), "n"),
+            item(String(localized: "Rename"), #selector(BrowserWindowController.renameSelected), "e"),
             delete,
             .separator(),
             up,
-            item("Оновити", #selector(BrowserWindowController.refresh), "r"),
+            item(String(localized: "Refresh"), #selector(BrowserWindowController.refresh), "r"),
         ])
-        add(to: menu, "Редагування", [
-            NSMenuItem(title: "Вирізати", action: #selector(NSText.cut), keyEquivalent: "x"),
-            NSMenuItem(title: "Копіювати", action: #selector(NSText.copy(_:)), keyEquivalent: "c"),
-            NSMenuItem(title: "Вставити", action: #selector(NSText.paste), keyEquivalent: "v"),
-            NSMenuItem(title: "Вибрати все", action: #selector(NSText.selectAll), keyEquivalent: "a"),
+        add(to: menu, String(localized: "Edit"), [
+            NSMenuItem(title: String(localized: "Cut"), action: #selector(NSText.cut), keyEquivalent: "x"),
+            NSMenuItem(title: String(localized: "Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c"),
+            NSMenuItem(title: String(localized: "Paste"), action: #selector(NSText.paste), keyEquivalent: "v"),
+            NSMenuItem(title: String(localized: "Select All"), action: #selector(NSText.selectAll), keyEquivalent: "a"),
         ])
         return menu
     }

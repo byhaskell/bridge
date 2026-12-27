@@ -8,6 +8,7 @@ version=$(awk '/^## /{print $2; exit}' CHANGELOG.md)
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp .build/release/USBMobile "$app/Contents/MacOS/USBMobile"
+cp -R Resources/*.lproj "$app/Contents/Resources/"
 
 iconset="$(mktemp -d)/icon.iconset"
 mkdir "$iconset"
@@ -27,7 +28,8 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$version</string>
     <key>CFBundleVersion</key><string>1</string>
-    <key>CFBundleDevelopmentRegion</key><string>uk</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>uk</string></array>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>

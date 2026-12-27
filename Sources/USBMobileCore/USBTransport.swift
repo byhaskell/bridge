@@ -108,8 +108,8 @@ public final class USBTransport: MTPTransport {
         case kIOReturnNoDevice, kIOReturnNotResponding, kIOReturnAborted, kIOReturnOffline, kIOReturnNotAttached,
             kIOReturnNotOpen:
             return .connectionLost
-        case kIOReturnTimeout, IOReturn(bitPattern: 0xE000_4051): return .usb("телефон не відповідає")
-        default: return .usb("код 0x\(String(code(error), radix: 16))")
+        case kIOReturnTimeout, IOReturn(bitPattern: 0xE000_4051): return .usb(String(localized: "the phone doesn’t respond"))
+        default: return .usb(String(localized: "code 0x\(String(code(error), radix: 16))"))
         }
     }
 }

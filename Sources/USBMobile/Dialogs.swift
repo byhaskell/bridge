@@ -14,8 +14,8 @@ enum Dialogs {
     static func show(_ failures: [TransferFailure]) {
         guard !failures.isEmpty else { return }
         let shown = failures.prefix(10).map { "• \($0.name): \($0.reason)" }
-        let rest = failures.count > shown.count ? ["…і ще \(failures.count - shown.count)"] : []
-        show("Не скопійовано: \(failures.count)", (shown + rest).joined(separator: "\n"))
+        let rest = failures.count > shown.count ? [String(localized: "…and \(failures.count - shown.count) more")] : []
+        show(String(localized: "Not copied: \(failures.count)"), (shown + rest).joined(separator: "\n"))
     }
 
     static func askName(_ title: String, initial: String, button: String) -> String? {
@@ -25,13 +25,13 @@ enum Dialogs {
         alert.messageText = title
         alert.accessoryView = field
         alert.addButton(withTitle: button)
-        alert.addButton(withTitle: "Скасувати")
+        alert.addButton(withTitle: String(localized: "Cancel"))
         alert.window.initialFirstResponder = field
         guard alert.runModal() == .alertFirstButtonReturn else { return nil }
         let name = field.stringValue.trimmingCharacters(in: .whitespaces)
         guard !name.isEmpty, name != initial else { return nil }
         guard !name.contains("/"), name != ".", name != ".." else {
-            show("Така назва неможлива", "Назва не може містити «/» або складатися з крапок.")
+            show(String(localized: "This name can’t be used"), String(localized: "A name can’t contain “/” or be “.” or “..”."))
             return nil
         }
         return name
@@ -41,11 +41,11 @@ enum Dialogs {
         let alert = NSAlert()
         alert.alertStyle = .warning
         alert.messageText = objects.count == 1
-            ? "Видалити «\(objects[0].name)»?" : "Видалити вибране (\(objects.count))?"
-        let folders = objects.contains(where: \.isFolder) ? "Папки буде видалено разом з усім вмістом. " : ""
-        alert.informativeText = folders + "На телефоні немає кошика, відновити файли не вийде."
-        alert.addButton(withTitle: "Видалити").hasDestructiveAction = true
-        alert.addButton(withTitle: "Скасувати")
+            ? String(localized: "Delete “\(objects[0].name)”?") : String(localized: "Delete the selected items (\(objects.count))?")
+        let folders = objects.contains(where: \.isFolder) ? String(localized: "Folders are deleted with everything in them. ") : ""
+        alert.informativeText = folders + String(localized: "The phone has no Trash, so the files can’t be restored.")
+        alert.addButton(withTitle: String(localized: "Delete")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel"))
         // Enter не повинен видаляти.
         alert.buttons[0].keyEquivalent = ""
         alert.buttons[1].keyEquivalent = "\r"
@@ -54,22 +54,22 @@ enum Dialogs {
 
     static func confirmQuit() -> Bool {
         let alert = NSAlert()
-        alert.messageText = "Копіювання ще триває"
-        alert.informativeText = "Якщо вийти зараз, його буде скасовано."
-        alert.addButton(withTitle: "Продовжити копіювання")
-        alert.addButton(withTitle: "Скасувати й вийти")
+        alert.messageText = String(localized: "Copying is still in progress")
+        alert.informativeText = String(localized: "If you quit now, it will be cancelled.")
+        alert.addButton(withTitle: String(localized: "Continue Copying"))
+        alert.addButton(withTitle: String(localized: "Cancel and Quit"))
         return alert.runModal() == .alertSecondButtonReturn
     }
 
     static func resolveConflict(_ name: String) -> (answer: ConflictAnswer, forAll: Bool) {
         let alert = NSAlert()
-        alert.messageText = "«\(name)» вже існує"
-        alert.informativeText = "Замінити наявний файл новим?"
-        alert.addButton(withTitle: "Пропустити")
-        alert.addButton(withTitle: "Замінити").hasDestructiveAction = true
-        alert.addButton(withTitle: "Скасувати")
+        alert.messageText = String(localized: "“\(name)” already exists")
+        alert.informativeText = String(localized: "Replace the existing file with the new one?")
+        alert.addButton(withTitle: String(localized: "Skip"))
+        alert.addButton(withTitle: String(localized: "Replace")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel"))
         alert.showsSuppressionButton = true
-        alert.suppressionButton?.title = "Для всіх"
+        alert.suppressionButton?.title = String(localized: "Apply to all")
         let response = alert.runModal()
         let forAll = alert.suppressionButton?.state == .on
         switch response {

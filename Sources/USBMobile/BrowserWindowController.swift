@@ -49,13 +49,6 @@ final class BrowserWindowController: NSWindowController {
     private let progressIndicator = ProgressBarView()
     private let cancelButton = NSButton()
 
-    private static let dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "uk_UA")
-        formatter.dateFormat = "dd.MM.yyyy HH:mm"
-        return formatter
-    }()
-
     var isTransferring: Bool { job != nil }
 
     init(phone: PhoneController) {
@@ -81,8 +74,8 @@ final class BrowserWindowController: NSWindowController {
     // MARK: Вигляд
 
     private func buildLayout() {
-        setUp(backButton, "Назад", "chevron.left", #selector(goBack))
-        setUp(refreshButton, "Оновити", "arrow.clockwise", #selector(refresh))
+        setUp(backButton, String(localized: "Back"), "chevron.left", #selector(goBack))
+        setUp(refreshButton, String(localized: "Refresh"), "arrow.clockwise", #selector(refresh))
         for button in [backButton, refreshButton] {
             button.isBordered = false
             button.contentTintColor = Theme.accent
@@ -92,18 +85,16 @@ final class BrowserWindowController: NSWindowController {
         pathLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         [backButton, pathLabel, NSView(), refreshButton].forEach(navigationBar.addArrangedSubview)
 
-        banner.stringValue = "Телефон передає лише зображення, тому інших файлів може не бути видно. "
-            + "Щоб бачити все, натисніть на телефоні сповіщення про USB "
-            + "і виберіть «Передавання файлів» або «Передавання файлів/Android Auto»."
+        banner.stringValue = String(localized: "The phone transfers only photos, so other files may be missing. To see everything, tap the USB notification on the phone and choose “File transfer” or “File transfer / Android Auto”.")
 
         buildTable()
         buildHint()
 
-        setUp(downloadButton, "На Mac…", "arrow.down.to.line", #selector(download))
-        setUp(uploadButton, "На телефон…", "arrow.up.to.line", #selector(upload))
-        setUp(folderButton, "Нова папка", "folder.badge.plus", #selector(createFolder))
-        setUp(renameButton, "Перейменувати", "pencil", #selector(renameSelected))
-        setUp(deleteButton, "Видалити", "trash", #selector(deleteSelected))
+        setUp(downloadButton, String(localized: "Copy to Mac…"), "arrow.down.to.line", #selector(download))
+        setUp(uploadButton, String(localized: "Copy to phone…"), "arrow.up.to.line", #selector(upload))
+        setUp(folderButton, String(localized: "New folder"), "folder.badge.plus", #selector(createFolder))
+        setUp(renameButton, String(localized: "Rename"), "pencil", #selector(renameSelected))
+        setUp(deleteButton, String(localized: "Delete"), "trash", #selector(deleteSelected))
         for button in [downloadButton, uploadButton] {
             button.bezelColor = Theme.river
             button.controlSize = .large
@@ -119,7 +110,7 @@ final class BrowserWindowController: NSWindowController {
         progressLabel.lineBreakMode = .byTruncatingMiddle
         progressLabel.setContentHuggingPriority(.init(1), for: .horizontal)
         progressLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        setUp(cancelButton, "Скасувати", nil, #selector(cancelTransfer))
+        setUp(cancelButton, String(localized: "Cancel"), nil, #selector(cancelTransfer))
         [progressLabel, progressIndicator, cancelButton].forEach(progressBar.addArrangedSubview)
 
         let root = NSStackView(views: [navigationBar, banner, scroll, hintView, actionBar, progressBar])
@@ -146,7 +137,7 @@ final class BrowserWindowController: NSWindowController {
     }
 
     private func buildTable() {
-        for (id, title, width) in [("name", "Назва", 460), ("size", "Розмір", 110), ("date", "Змінено", 150)] {
+        for (id, title, width) in [("name", String(localized: "Name"), 460), ("size", String(localized: "Size"), 110), ("date", String(localized: "Modified"), 150)] {
             let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier(id))
             column.title = title
             column.width = CGFloat(width)
@@ -171,7 +162,7 @@ final class BrowserWindowController: NSWindowController {
     }
 
     private func buildHint() {
-        setUp(retryButton, "Спробувати ще раз", "arrow.clockwise", #selector(retry))
+        setUp(retryButton, String(localized: "Try again"), "arrow.clockwise", #selector(retry))
         hintView.orientation = .vertical
         hintView.alignment = .leading
         hintView.spacing = 28
@@ -230,15 +221,15 @@ final class BrowserWindowController: NSWindowController {
         table.isEnabled = isIdle
 
         let names = path.map(\.name).joined(separator: " › ")
-        pathLabel.stringValue = isLoading ? "\(names)  (читаю…)" : names
+        pathLabel.stringValue = isLoading ? String(localized: "\(names)  (loading…)") : names
         let storage = phone.storages.first { $0.id == path.last?.storage } ?? phone.storages.first
-        let space = storage.map { "вільно \(Self.size($0.free)) з \(Self.size($0.capacity))" }
+        let space = storage.map { String(localized: "\(Self.size($0.free)) of \(Self.size($0.capacity)) free") }
         let detail = [phone.deviceName, space ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")
         header.show(title: phone.state.hint.title, detail: detail, color: phone.state.hint.color)
     }
 
     private static func size(_ bytes: UInt64) -> String {
-        Int64(clamping: bytes).formatted(.byteCount(style: .file).locale(Locale(identifier: "uk_UA")))
+        Int64(clamping: bytes).formatted(.byteCount(style: .file))
     }
 
     private var selectedObjects: [MTPObject] {
@@ -275,7 +266,7 @@ final class BrowserWindowController: NSWindowController {
                 self.rows = objects.sorted(by: Self.foldersFirst).map(Row.object)
                 self.table.reloadData()
             case .success: break
-            case .failure(let error): self.report("Не вдалося відкрити папку", error)
+            case .failure(let error): self.report(String(localized: "Couldn’t open the folder"), error)
             }
             self.updateControls()
         }
@@ -336,32 +327,32 @@ final class BrowserWindowController: NSWindowController {
             guard case .object(let other) = row, other != object else { return false }
             return FileTransfer.key(other.name) == FileTransfer.key(name)
         }
-        if isTaken { Dialogs.show("Назва вже зайнята", "У цій папці вже є «\(name)».") }
+        if isTaken { Dialogs.show(String(localized: "This name is taken"), String(localized: "This folder already has “\(name)”.")) }
         return !isTaken
     }
 
     @objc func createFolder() {
         guard folderButton.isEnabled, let location = path.last,
-            let name = Dialogs.askName("Нова папка", initial: "", button: "Створити"),
+            let name = Dialogs.askName(String(localized: "New folder"), initial: "", button: String(localized: "Create")),
             path.last == location, isFree(name)
         else { return }
-        change("Не вдалося створити папку") {
+        change(String(localized: "Couldn’t create the folder")) {
             try $0.createFolder(name, storage: location.storage, parent: location.folder)
         }
     }
 
     @objc func renameSelected() {
         guard renameButton.isEnabled, let object = selectedObjects.first,
-            let name = Dialogs.askName("Перейменувати", initial: object.name, button: "Перейменувати"),
+            let name = Dialogs.askName(String(localized: "Rename"), initial: object.name, button: String(localized: "Rename")),
             isStillSelected([object]), isFree(name, except: object)
         else { return }
-        change("Не вдалося перейменувати") { try $0.rename(object.handle, to: name) }
+        change(String(localized: "Couldn’t rename")) { try $0.rename(object.handle, to: name) }
     }
 
     @objc func deleteSelected() {
         let objects = selectedObjects
         guard deleteButton.isEnabled, Dialogs.confirmDelete(objects), isStillSelected(objects) else { return }
-        change("Не вдалося видалити") { session in
+        change(String(localized: "Couldn’t delete")) { session in
             for object in objects { try session.delete(object.handle) }
         }
     }
@@ -375,7 +366,7 @@ final class BrowserWindowController: NSWindowController {
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
-        panel.prompt = "Скопіювати сюди"
+        panel.prompt = String(localized: "Copy Here")
         guard panel.runModal() == .OK, let folder = panel.url, isStillSelected(objects) else { return }
         start(toPhone: false) { try $0.download(objects, to: folder) }
     }
@@ -385,7 +376,7 @@ final class BrowserWindowController: NSWindowController {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
-        panel.prompt = "Скопіювати на телефон"
+        panel.prompt = String(localized: "Copy to Phone")
         guard panel.runModal() == .OK else { return }
         send(panel.urls)
     }
@@ -402,7 +393,7 @@ final class BrowserWindowController: NSWindowController {
             switch result {
             case .success(let failures): Dialogs.show(failures)
             case .failure(MTPError.cancelled): break
-            case .failure(let error): self.report("Не вдалося скопіювати", error)
+            case .failure(let error): self.report(String(localized: "Couldn’t copy"), error)
             }
             self.phone.checkConnection()
             self.reload()
@@ -414,8 +405,8 @@ final class BrowserWindowController: NSWindowController {
         let job = TransferJob { [weak self] in self?.show($0) }
         self.job = job
         activity = ProcessInfo.processInfo.beginActivity(
-            options: [.userInitiated, .idleSystemSleepDisabled], reason: "Копіювання файлів")
-        progressLabel.stringValue = "Готуюся до копіювання…"
+            options: [.userInitiated, .idleSystemSleepDisabled], reason: String(localized: "Copying files"))
+        progressLabel.stringValue = String(localized: "Preparing to copy…")
         progressIndicator.share = 0
         cancelButton.isEnabled = true
         updateControls()
@@ -435,13 +426,13 @@ final class BrowserWindowController: NSWindowController {
         progressIndicator.share = share
         header.bridge.transfer?.share = share
         progressLabel.stringValue =
-            "\(progress.fileIndex) з \(progress.fileCount): \(progress.name) · \(Int(share * 100)) %"
+            String(localized: "\(progress.fileIndex) of \(progress.fileCount): \(progress.name) · \(Int(share * 100))%")
     }
 
     @objc func cancelTransfer() {
         job?.cancel()
         cancelButton.isEnabled = false
-        progressLabel.stringValue = "Скасовую…"
+        progressLabel.stringValue = String(localized: "Cancelling…")
     }
 }
 
@@ -478,7 +469,7 @@ extension BrowserWindowController: NSTableViewDataSource, NSTableViewDelegate {
             let symbol = object.isFolder ? "folder.fill" : Theme.fileSymbol(object.name)
             return (
                 object.name, object.isFolder ? "—" : Self.size(object.size),
-                object.modified.map(Self.dateFormatter.string) ?? "—", Theme.symbol(symbol, size: 17)
+                object.modified?.formatted(date: .numeric, time: .shortened) ?? "—", Theme.symbol(symbol, size: 17)
             )
         }
     }
@@ -547,7 +538,7 @@ extension BrowserWindowController: NSFilePromiseProviderDelegate {
     func operationQueue(for filePromiseProvider: NSFilePromiseProvider) -> OperationQueue { promiseQueue }
 
     func filePromiseProvider(_ provider: NSFilePromiseProvider, fileNameForType fileType: String) -> String {
-        (try? FileTransfer.localName((provider.userInfo as? MTPObject)?.name ?? "")) ?? "Без назви"
+        (try? FileTransfer.localName((provider.userInfo as? MTPObject)?.name ?? "")) ?? String(localized: "Untitled")
     }
 
     func filePromiseProvider(

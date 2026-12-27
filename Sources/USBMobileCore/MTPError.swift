@@ -24,34 +24,33 @@ public enum MTPError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .refused(let code): return Self.reason(code)
-        case .malformedReply: return "Телефон надіслав незрозумілу відповідь."
-        case .connectionLost: return "Зв'язок з телефоном перервано."
-        case .busy: return "Телефон зайнятий іншою програмою."
-        case .usb(let text): return "Помилка USB: \(text)"
-        case .cancelled: return "Скасовано."
-        case .sizeMismatch: return "Розмір скопійованого файлу не збігається з оригіналом."
-        case .unsafeName(let name): return "Неприпустима назва: «\(name)»."
-        case .typeConflict(let name): return "«\(name)»: файл і папка мають однакову назву."
-        case .unsupported: return "Телефон не підтримує цю дію."
-        case .leftUnderTemporaryName(let name): return "Новий файл записано, але він лишився під назвою «\(name)»."
+        case .malformedReply: return String(localized: "The phone sent an unexpected reply.")
+        case .connectionLost: return String(localized: "The connection to the phone was lost.")
+        case .busy: return String(localized: "The phone is used by another app.")
+        case .usb(let text): return String(localized: "USB error: \(text)")
+        case .cancelled: return String(localized: "Cancelled.")
+        case .sizeMismatch: return String(localized: "The copied file’s size doesn’t match the original.")
+        case .unsafeName(let name): return String(localized: "This name isn’t allowed: “\(name)”.")
+        case .typeConflict(let name): return String(localized: "“\(name)”: a file and a folder have the same name.")
+        case .unsupported: return String(localized: "The phone doesn’t support this action.")
+        case .leftUnderTemporaryName(let name): return String(localized: "The new file was written but is still named “\(name)”.")
         }
     }
 
     private static func reason(_ code: UInt16) -> String {
         switch code {
         case 0x2002:
-            return "Телефон не зміг виконати дію. У режимі передавання зображень частина дій заборонена: "
-                + "виберіть на телефоні «Передавання файлів»."
-        case 0x2005: return "Телефон не підтримує цю дію."
-        case 0x2009: return "Файлу вже немає на телефоні. Оновіть список."
-        case 0x200C: return "На телефоні не вистачає місця."
-        case 0x200D: return "Файл захищено від змін."
-        case 0x200E: return "Сховище доступне лише для читання."
-        case 0x200F: return "Телефон не дозволив цю дію."
-        case 0x2012: return "Видалено лише частину вмісту."
-        case 0x2013: return "Сховище недоступне. Розблокуйте телефон."
-        case 0x2019: return "Телефон зайнятий. Спробуйте ще раз."
-        default: return "Телефон відхилив дію (код 0x\(String(code, radix: 16)))."
+            return String(localized: "The phone couldn’t do this. Some actions are blocked in photo transfer mode: choose “File transfer” on the phone.")
+        case 0x2005: return String(localized: "The phone doesn’t support this action.")
+        case 0x2009: return String(localized: "The file is no longer on the phone. Refresh the list.")
+        case 0x200C: return String(localized: "The phone doesn’t have enough space.")
+        case 0x200D: return String(localized: "The file is write-protected.")
+        case 0x200E: return String(localized: "The storage is read-only.")
+        case 0x200F: return String(localized: "The phone didn’t allow this action.")
+        case 0x2012: return String(localized: "Only part of the contents was deleted.")
+        case 0x2013: return String(localized: "The storage is unavailable. Unlock the phone.")
+        case 0x2019: return String(localized: "The phone is busy. Try again.")
+        default: return String(localized: "The phone refused this action (code 0x\(String(code, radix: 16))).")
         }
     }
 }

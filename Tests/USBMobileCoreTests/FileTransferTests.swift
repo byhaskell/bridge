@@ -108,7 +108,7 @@ import Testing
         answer = .replace
         let failures = try transfer(MTPSession(transport: phone)).upload(
             [url], storage: FakePhone.storage, parent: MTPSession.rootFolder)
-        #expect(failures.map(\.reason) == ["На телефоні не вистачає місця."])
+        #expect(failures.map(\.reason) == ["The phone doesn’t have enough space."])
         #expect(phone.nodes.values.map(\.data) == [Data("old".utf8)])
     }
 
@@ -184,7 +184,7 @@ import Testing
         phone.unplugAfterReads = 5
         let failures = try transfer(session).download(objects, to: folder)
         #expect(failures.map(\.name) == ["1", "2", "3"])
-        #expect(Set(failures.map(\.reason)) == ["Зв'язок з телефоном перервано."])
+        #expect(Set(failures.map(\.reason)) == ["The connection to the phone was lost."])
         #expect(try localNames().isEmpty)
     }
 

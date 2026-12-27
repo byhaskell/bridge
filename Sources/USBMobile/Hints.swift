@@ -14,53 +14,52 @@ extension PhoneState {
         switch self {
         case .disconnected:
             return Hint(
-                title: "Телефон не під'єднано", color: Theme.granite,
+                title: String(localized: "Phone isn’t connected"), color: Theme.granite,
                 steps: [
-                    "Під'єднайте телефон кабелем прямо до Mac, без адаптера.",
-                    "Розблокуйте екран телефона.",
-                    "Якщо Mac запитає про підключення аксесуара, дозвольте.",
-                    "Якщо нічого не змінилося, візьміть інший кабель: деякі лише заряджають.",
+                    String(localized: "Connect the phone straight to the Mac with a cable, without an adapter."),
+                    String(localized: "Unlock the phone’s screen."),
+                    String(localized: "If the Mac asks to allow an accessory to connect, allow it."),
+                    String(localized: "If nothing changes, try another cable: some only charge."),
                 ])
         case .tethering:
             return Hint(
-                title: "Під'єднано як USB-модем, файли недоступні", color: Theme.amber, steps: Self.switchModeSteps)
+                title: String(localized: "Connected as a USB modem, files unavailable"), color: Theme.amber, steps: Self.switchModeSteps)
         case .chargingOnly:
             return Hint(
-                title: "Телефон лише заряджається, файли недоступні", color: Theme.amber, steps: Self.switchModeSteps)
+                title: String(localized: "The phone only charges, files unavailable"), color: Theme.amber, steps: Self.switchModeSteps)
         case .connecting:
-            return Hint(title: "З'єднуюся з телефоном…", color: Theme.granite)
+            return Hint(title: String(localized: "Connecting to the phone…"), color: Theme.granite)
         case .noAccess:
             return Hint(
-                title: "Телефон під'єднано, але доступ до файлів не відкрито", color: Theme.amber,
+                title: String(localized: "The phone is connected but hasn’t allowed access to files"), color: Theme.amber,
                 steps: [
-                    "Розблокуйте екран телефона.",
-                    "Якщо з'явився запит на доступ до даних, натисніть «Дозволити».",
-                    "Якщо запиту немає, опустіть шторку, натисніть сповіщення про USB "
-                        + "і виберіть «Передавання файлів» або «Передавання файлів/Android Auto».",
+                    String(localized: "Unlock the phone’s screen."),
+                    String(localized: "If the phone asks about access to its data, tap “Allow”."),
+                    String(localized: "If it doesn’t ask, swipe down from the top, tap the USB notification and choose “File transfer” or “File transfer / Android Auto”."),
                 ])
         case .photosOnly:
-            return Hint(title: "Під'єднано в режимі передавання зображень", color: Theme.amber)
+            return Hint(title: String(localized: "Connected in photo transfer mode"), color: Theme.amber)
         case .busy:
             return Hint(
-                title: "Телефон зайнятий іншою програмою", color: Theme.amber,
+                title: String(localized: "The phone is used by another app"), color: Theme.amber,
                 steps: [
-                    "Закрийте «Фото», «Знімання зображень» та інші програми для роботи з телефоном.",
-                    "Від'єднайте кабель і під'єднайте знову.",
-                    "Якщо не допомогло, натисніть «Спробувати ще раз».",
+                    String(localized: "Quit Photos, Image Capture and other apps that work with the phone."),
+                    String(localized: "Unplug the cable and plug it in again."),
+                    String(localized: "If that doesn’t help, click “Try again”."),
                 ], canRetry: true)
         case .failed(let reason):
             return Hint(
-                title: "Не вдалося зв'язатися з телефоном", color: Theme.brick, reason: reason,
-                steps: ["Від'єднайте кабель, розблокуйте телефон і під'єднайте знову."], canRetry: true)
+                title: String(localized: "Couldn’t connect to the phone"), color: Theme.brick, reason: reason,
+                steps: [String(localized: "Unplug the cable, unlock the phone and plug it in again.")], canRetry: true)
         case .ready:
-            return Hint(title: "Під'єднано", color: Theme.river)
+            return Hint(title: String(localized: "Connected"), color: Theme.river)
         }
     }
 
     private static let switchModeSteps = [
-        "Розблокуйте телефон і опустіть шторку сповіщень.",
-        "Натисніть сповіщення про USB. Якщо воно згорнуте, натисніть двічі.",
-        "У розділі «Призначення USB» виберіть «Передавання файлів» або «Передавання файлів/Android Auto».",
-        "Якщо з'явиться запит на доступ до даних, натисніть «Дозволити».",
+        String(localized: "Unlock the phone and swipe down from the top to see notifications."),
+        String(localized: "Tap the USB notification. If it’s collapsed, tap it twice."),
+        String(localized: "Under “Use USB for”, choose “File transfer” or “File transfer / Android Auto”."),
+        String(localized: "If the phone asks about access to its data, tap “Allow”."),
     ]
 }

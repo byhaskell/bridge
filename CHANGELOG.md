@@ -2,6 +2,11 @@
 
 What changed for users in each version.
 
+## 0.2.0 — 2026-12-28
+
+- **English interface.** Bridge is now in English and Ukrainian and follows the language of macOS. To choose another one, go to System Settings → General → Language & Region → Applications.
+- **Dates and sizes** follow the region set in macOS.
+
 ## 0.1.0 — 2026-12-27
 
 - **Files on an Android phone from a Mac.** Browse folders, copy files and folders both ways with buttons or by dragging, create folders, rename and delete.

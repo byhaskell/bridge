@@ -23,7 +23,7 @@
 
 Finder can't open Android phones: it doesn't support MTP, the protocol they use to transfer files. Bridge does. Nothing is installed on the phone, and developer mode isn't needed.
 
-> The interface is in Ukrainian.
+> The interface is in English and Ukrainian and follows the language of macOS.
 
 ## Why use it
 
