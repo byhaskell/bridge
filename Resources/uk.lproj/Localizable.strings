@@ -96,3 +96,7 @@
 "The phone refused this action (code 0x%@)." = "Телефон відхилив дію (код 0x%@).";
 "the phone doesn’t respond" = "телефон не відповідає";
 "code 0x%@" = "код 0x%@";
+"Language" = "Мова";
+"Same as macOS" = "Як у системі";
+"The language will change after a restart" = "Мова зміниться після перезапуску";
+"Quit Bridge and open it again." = "Закрийте Bridge і відкрийте знову.";

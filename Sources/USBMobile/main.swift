@@ -30,7 +30,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeMenu() -> NSMenu {
         let menu = NSMenu()
+        let language = NSMenuItem(title: String(localized: "Language"), action: nil, keyEquivalent: "")
+        language.submenu = LanguageMenu()
         add(to: menu, "Bridge", [
+            language,
+            .separator(),
             NSMenuItem(title: String(localized: "Quit Bridge"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
         ])
         let delete = item(String(localized: "Delete"), #selector(BrowserWindowController.deleteSelected), "\u{8}")

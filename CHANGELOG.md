@@ -2,6 +2,10 @@
 
 What changed for users in each version.
 
+## 0.3.0 — 2026-12-28
+
+- **A language switch.** Click a flag at the top right of the window to choose English or Ukrainian. Bridge → Language in the menu bar also has "Same as macOS". The change takes effect after you reopen Bridge.
+
 ## 0.2.0 — 2026-12-28
 
 - **English interface.** Bridge is now in English and Ukrainian and follows the language of macOS. To choose another one, go to System Settings → General → Language & Region → Applications.

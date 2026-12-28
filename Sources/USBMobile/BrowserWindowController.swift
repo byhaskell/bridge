@@ -63,6 +63,7 @@ final class BrowserWindowController: NSWindowController {
         window.isReleasedWhenClosed = false
         super.init(window: window)
         buildLayout()
+        window.addTitlebarAccessoryViewController(LanguageFlags())
         window.center()
         window.setFrameAutosaveName("Browser")
         phone.onStateChange = { [weak self] in self?.phoneChanged() }
@@ -156,6 +157,7 @@ final class BrowserWindowController: NSWindowController {
         table.setDraggingSourceOperationMask(.copy, forLocal: false)
         scroll.documentView = table
         scroll.hasVerticalScroller = true
+        scroll.autohidesScrollers = true
         scroll.borderType = .noBorder
         scroll.drawsBackground = false
         scroll.setContentHuggingPriority(.init(1), for: .vertical)
